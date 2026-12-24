@@ -11,6 +11,7 @@ HelloDruid never casts automatically. Every action comes from a secure button yo
 - **Cat support.** Combo points, Rake/Rip timers, finishers, Clearcasting-aware cues, and a secure powershift button. Powershift recommendations require Furor rank 5, enough mana, low energy, and account for Wolfshead Helm.
 - **Bear support.** Maul queue shine, rage-cap warning, Faerie Fire and Demoralizing Roar upkeep, Growl alerts, and Bash/Feral Charge cast alerts.
 - **Balance support.** Moonfire/Insect Swarm/Faerie Fire upkeep and contextual nukes: Wrath while solo or tanking the target, Starfire in groups. Tranquility remains available here because HelloHealer deliberately does not bind it.
+- **Prowl from Caster.** Out of combat, one Caster button leaves the current form, enters Cat Form, and prowls. If the first press only shifts, press the same key again: Prowl sits in the same slot in Cat Form. The button does nothing in combat.
 - **Combat telemetry.** Energy/rage plus shapeshift mana, Caster mana, melee swing timing, range state, GCD/cooldown sweeps, and a compact player cast bar.
 - **Position-following keybinds.** `/hd keys` binds visible positions, so keys continue to follow collapsed talent slots and form changes.
 

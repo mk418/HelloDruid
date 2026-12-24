@@ -27,6 +27,8 @@ Cat's first row is `Faerie Fire / Shred / Claw / Rake / Rip / Ferocious Bite / T
 
 Talent-only actions collapse within their declared row. They never pull an action across a row boundary: Cat row two therefore always begins with Powershift, and Bear row two always begins with Enrage. Keybindings address the same fixed physical row slots.
 
+Caster's Cat Prowl button is `[nocombat]` on every line and shares physical slot 9 with Cat's Prowl. The client may reject Prowl until the shift is confirmed, and the shared slot lets a second press of the same key finish the job. Nature's Grasp is last in Caster row two so that collapsing it cannot move that slot.
+
 Shared buffs use secure `[@target,help,nodead] ...; [@player] ...` macros, so they default to the Druid while still allowing an explicitly selected friendly target. Omen of Clarity is self-only. Tranquility is the sole healing action on the caster grid and always cancels shapeshift before casting.
 
 ## Modules

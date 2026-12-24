@@ -60,12 +60,16 @@ A.balance = {
     { name = "Starfire", rule = "nuke", nuke = "group", priority = 4 },
     { name = "Hurricane" },
     { name = "Entangling Roots" },
-    { name = "Nature's Grasp", talentOnly = true, rule = "targeting_player", independent = true, noStartAttack = true },
+    -- Row 2: control and utility. Cat Prowl must stay in the physical slot that
+    -- holds Prowl in Cat Form, so pressing the same key again there prowls. The
+    -- talent-only entry therefore sits last, where collapsing cannot shift it.
     { name = "Hibernate", noStartAttack = true },
+    { name = "Prowl", special = "catprowl", noStartAttack = true },
     { name = "Soothe Animal", noStartAttack = true },
     { name = "Tranquility", requiresCaster = true, noStartAttack = true },
+    { name = "Nature's Grasp", talentOnly = true, rule = "targeting_player", independent = true, noStartAttack = true },
 }
-A.balanceRows = { 7, 4 }
+A.balanceRows = { 7, 5 }
 
 A.utility = {
     { name = "Mark of the Wild", rule = "buff", buff = "Mark of the Wild", altBuff = "Gift of the Wild", targetMode = "friendly_or_self", noStartAttack = true },

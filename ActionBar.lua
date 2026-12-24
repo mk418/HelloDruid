@@ -44,6 +44,13 @@ local function macroFor(ability, mode, utility)
     if ability.special == "powershift" then
         return "#showtooltip Cat Form\n/cancelform\n/cast Cat Form"
     end
+    if ability.special == "catprowl" then
+        local cat = (ns.FormIndicator.keyToIndex or {}).cat
+        if not cat then return "#showtooltip Prowl" end
+        -- Every line is out-of-combat only, so a press in combat does nothing.
+        return ("#showtooltip Prowl\n/cancelform [nocombat,noform:%d]\n" ..
+            "/cast [nocombat,noform:%d] Cat Form\n/cast [nocombat] !Prowl"):format(cat, cat)
+    end
     local lines = { "#showtooltip " .. ability.name }
     if utility or ability.requiresCaster then
         lines[#lines + 1] = "/cancelform [form]"
@@ -159,6 +166,9 @@ local function createButton(parent, suffix)
             local spellID = select(7, GetSpellInfo(ability.name))
             if spellID then GameTooltip:SetSpellByID(spellID)
             else GameTooltip:SetText(ability.name); GameTooltip:AddLine("Not learned yet", 0.7, 0.7, 0.7) end
+            if ability.special == "catprowl" then
+                GameTooltip:AddLine("Shift into Cat Form and prowl. Out of combat only; press again if the first press only shifts.", 0.7, 0.8, 0.7, true)
+            end
         end
         GameTooltip:Show()
     end)
@@ -620,7 +630,7 @@ local function cooldown(button, ability)
         local start, duration = ns.Helper:DebuffTimer(ability.debuff, ability.anySource)
         if start then button.cooldown:SetCooldown(start, duration); return end
     end
-    if ability.special then button.cooldown:Clear(); return end
+    if ability.special == "powershift" then button.cooldown:Clear(); return end
     local start, duration = GetSpellCooldown(ability.name)
     if start and duration and start > 0 then button.cooldown:SetCooldown(start, duration)
     else button.cooldown:Clear() end
@@ -635,6 +645,7 @@ local function updateButton(button, result, mode)
     local usable, noPower = true, false
     if not ability.special then usable, noPower = IsUsableSpell(ability.name) end
     if not known(ability) then button.icon:SetVertexColor(0.35, 0.35, 0.35)
+    elseif ability.special == "catprowl" and InCombatLockdown() then button.icon:SetVertexColor(0.45, 0.45, 0.45)
     elseif not usable and noPower then button.icon:SetVertexColor(0.55, 0.55, 0.9)
     elseif not usable and mode ~= "balance" then button.icon:SetVertexColor(0.45, 0.45, 0.45)
     elseif not ability.special and spellRange(ability.name) == 0 then button.icon:SetVertexColor(0.9, 0.35, 0.35)

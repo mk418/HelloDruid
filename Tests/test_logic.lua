@@ -84,6 +84,7 @@ assert(loadfile("Abilities.lua"))("HelloDruid", ns)
 ns.FormIndicator = {
     CurrentMode = function() return state.mode end,
     indexToKey = { "bear", "moonkin", "travel" },
+    keyToIndex = {},
 }
 assert(loadfile("Helper.lua"))("HelloDruid", ns)
 assert(loadfile("SwingTimer.lua"))("HelloDruid", ns)
@@ -123,6 +124,28 @@ end)
 expect(bearWithoutCharge[7] == nil, "a short Bear first row should leave slot 7 empty")
 expect(bearWithoutCharge[8] and bearWithoutCharge[8].name == "Enrage",
     "Bear row two should always begin with Enrage")
+
+-- The caster Cat Prowl button shares its physical slot with Cat's Prowl whether
+-- or not talents are learned, so a repeated key press lands on Prowl.
+for _, talented in ipairs({ true, false }) do
+    local function include(ability)
+        return talented or not ability.talentOnly or ability.special == "powershift"
+    end
+    local caster = ns.Abilities:SlotMap("balance", include)
+    local cat = ns.Abilities:SlotMap("cat", include)
+    expect(caster[9] and caster[9].special == "catprowl", "caster slot 9 should be Cat Prowl")
+    expect(cat[9] and cat[9].name == "Prowl", "Cat slot 9 should be Prowl")
+end
+
+local catProwl = ns.Abilities.balance[9]
+expect(ns.ActionBar.MacroFor(catProwl, "balance") == "#showtooltip Prowl",
+    "Cat Prowl should do nothing before Cat Form is learned")
+ns.FormIndicator.keyToIndex.cat = 3
+expect(ns.ActionBar.MacroFor(catProwl, "balance") ==
+    "#showtooltip Prowl\n/cancelform [nocombat,noform:3]\n" ..
+        "/cast [nocombat,noform:3] Cat Form\n/cast [nocombat] !Prowl",
+    "Cat Prowl should shift and prowl only out of combat")
+ns.FormIndicator.keyToIndex.cat = nil
 
 function GetNumShapeshiftForms() return 3 end
 
